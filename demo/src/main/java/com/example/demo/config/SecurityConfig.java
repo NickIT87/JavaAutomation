@@ -15,7 +15,13 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/index.html", "/greeting", "/greetingapi").permitAll()
+                .requestMatchers(
+                    "/",
+                    "/index.html",
+                    "/greeting",
+                    "/greetingapi",
+                    "/dailyworkout"
+                ).permitAll()
                 .anyRequest().authenticated()
             )
             .httpBasic(Customizer.withDefaults());
