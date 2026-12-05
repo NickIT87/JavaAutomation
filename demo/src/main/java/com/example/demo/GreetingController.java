@@ -1,6 +1,7 @@
 package com.example.demo;
 
 // import java.util.Map;
+import com.example.util.ExampleUtil;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
@@ -10,6 +11,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class GreetingController {
+
+    private final ExampleUtil exampleUtil;
+
+    public GreetingController(ExampleUtil exampleUtil) {
+        this.exampleUtil = exampleUtil;
+    }
 
     // inject properties for: coach.name and team.name
 
@@ -37,6 +44,8 @@ public class GreetingController {
         //     "coachName", coachName,
         //     "teamName", teamName
         // ));
+
+        model.addAttribute("message", exampleUtil.message());
 
         return "greeting";
     }
