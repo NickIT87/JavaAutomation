@@ -20,7 +20,8 @@ public class SecurityConfig {
                     "/index.html",
                     "/greeting",
                     "/greetingapi",
-                    "/dailyworkout"
+                    "/dailyworkout",
+                    "/check"
                 ).permitAll()
                 .anyRequest().authenticated()
             )

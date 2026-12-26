@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class CoachController {
     // define a private field for the dependency
     private Coach myCoach;
+    private Coach anotherCoach;
 
     // @Autowired
     // public void setCoach(@Qualifier("baseballCoach") Coach theCoach) {
@@ -17,12 +18,21 @@ public class CoachController {
 
     // define a constructor for dependency injection
     @Autowired
-    public CoachController(@Qualifier("baseballCoach") Coach theCoach) {
+    public CoachController(
+                @Qualifier("cricketCoach") Coach theCoach,
+                @Qualifier("cricketCoach") Coach theAnotherCoach) {
+        System.out.println("In constructor: " + getClass().getSimpleName());
         myCoach = theCoach;
+        anotherCoach = theAnotherCoach;
     }
 
     @GetMapping("/dailyworkout")
     public String getDailyWorkout() {
         return myCoach.getDailyWorkout();
+    }
+
+    @GetMapping("/check")
+    public String check() {
+        return "Comparing beans: myCoach == anotherCoach, " + (myCoach == anotherCoach);
     }
 }
