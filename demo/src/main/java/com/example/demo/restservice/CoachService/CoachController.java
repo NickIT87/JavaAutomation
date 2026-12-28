@@ -10,6 +10,7 @@ public class CoachController {
     // define a private field for the dependency
     private Coach myCoach;
     private Coach anotherCoach;
+    private Coach aquaticsCoach;
 
     // @Autowired
     // public void setCoach(@Qualifier("baseballCoach") Coach theCoach) {
@@ -20,15 +21,17 @@ public class CoachController {
     @Autowired
     public CoachController(
                 @Qualifier("cricketCoach") Coach theCoach,
-                @Qualifier("cricketCoach") Coach theAnotherCoach) {
+                @Qualifier("cricketCoach") Coach theAnotherCoach,
+                @Qualifier("aquatic") Coach theAquaticCoach) {
         System.out.println("In constructor: " + getClass().getSimpleName());
         myCoach = theCoach;
         anotherCoach = theAnotherCoach;
+        aquaticsCoach = theAquaticCoach;
     }
 
     @GetMapping("/dailyworkout")
     public String getDailyWorkout() {
-        return myCoach.getDailyWorkout();
+        return aquaticsCoach.getDailyWorkout();
     }
 
     @GetMapping("/check")
